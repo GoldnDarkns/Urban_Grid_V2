@@ -1,0 +1,11 @@
+{
+  "seq_length": 24,
+  "n_features": 4,
+  "feature_names": [
+    "total_kwh",
+    "hour",
+    "day_of_week",
+    "month"
+  ],
+  "forecast_horizon": 1
+}

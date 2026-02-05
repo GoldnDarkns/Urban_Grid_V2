@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Grid Management System - Presentation</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/theme/black.css">
+    <style>
+        .reveal .slides section {
+            text-align: left;
+            overflow-y: auto;
+            overflow-x: hidden;
+            max-height: 90vh;
+            padding: 1.5rem;
+        }
+        
+        /* Make sure text is readable and fits */
+        .reveal .slides section p,
+        .reveal .slides section li,
+        .reveal .slides section td {
+            font-size: 0.9em;
+            line-height: 1.5;
+        }
+        
+        /* Adjust heading sizes */
+        .reveal .slides section h1 {
+            font-size: 2em;
+            margin-bottom: 0.8em;
+        }
+        .reveal .slides section h2 {
+            font-size: 1.5em;
+            margin-bottom: 0.6em;
+        }
+        .reveal .slides section h3 {
+            font-size: 1.2em;
+            margin-bottom: 0.5em;
+        }
+        
+        .reveal h1, .reveal h2, .reveal h3 {
+            color: #00ff88;
+        }
+        .reveal .progress {
+            color: #00ff88;
+        }
+        .highlight {
+            color: #ffaa00;
+        }
+        .success {
+            color: #00ff88;
+        }
+        .warning {
+            color: #ffaa00;
+        }
+        .danger {
+            color: #ff4444;
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .stat-card {
+            background: rgba(0, 255, 136, 0.1);
+            border: 1px solid #00ff88;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        .stat-number {
+            font-size: 2.2em;
+            font-weight: bold;
+            color: #00ff88;
+        }
+        .stat-label {
+            font-size: 0.8em;
+            color: #aaa;
+        }
+        .feature-list {
+            list-style: none;
+            padding: 0;
+        }
+        .feature-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #333;
+        }
+        .feature-list li:before {
+            content: "✓ ";
+            color: #00ff88;
+            font-weight: bold;
+            margin-right: 10px;
+        }
+        .architecture-diagram {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 15px 0;
+        }
+        .layer {
+            background: rgba(0, 212, 255, 0.1);
+            border-left: 4px solid #00d4ff;
+            padding: 15px;
+            border-radius: 4px;
+        }
+        .layer.ml {
+            border-color: #00ff88;
+            background: rgba(0, 255, 136, 0.1);
+        }
+        .layer.api {
+            border-color: #ffaa00;
+            background: rgba(255, 170, 0, 0.1);
+        }
+        .layer.ui {
+            border-color: #aa66ff;
+            background: rgba(170, 102, 255, 0.1);
+        }
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 15px 0;
+            font-size: 0.8em;
+        }
+        .comparison-table th,
+        .comparison-table td {
+            border: 1px solid #333;
+            padding: 10px;
+            text-align: left;
+        }
+        .comparison-table th {
+            background: rgba(0, 255, 136, 0.2);
+            color: #00ff88;
+        }
+        .code-block {
+            background: #1e1e1e;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.7em;
+            overflow-x: auto;
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .university-logo {
+            width: 200px;
+            height: 200px;
+            margin: 0 auto 20px;
+            background: linear-gradient(135deg, #8B4513 0%, #A0522D 100%);
+            border: 3px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(139, 69, 19, 0.3);
+        }
+        .university-logo .spj-text {
+            font-size: 3.5em;
+            font-weight: 900;
+            color: #FFFFFF;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            letter-spacing: 2px;
+            margin-bottom: 8px;
+        }
+        .university-logo .global-text {
+            font-size: 0.9em;
+            color: #FFFFFF;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+    <div class="reveal">
+        <div class="slides">
+            <!-- Title Slide with University Details -->
+            <section>
+                <div style="display: flex; align-items: center; justify-content: center; margin-bottom: 40px;">
+                    <div style="text-align: center;">
+                        <!-- University Logo -->
+                        <div class="university-logo">
+                            <div class="spj-text">SPJ</div>
+                            <div class="global-text">GLOBAL</div>
+                        </div>
+                        <p style="font-size: 0.9em; color: #aaa; margin-top: 10px;">
+                            S P Jain School of Global Management
+                        </p>
+                    </div>
+                </div>
+                
+                <div style="margin-top: 50px; text-align: center;">
+                    <h2 style="color: #00ff88; margin-bottom: 30px;">Urban Grid Management System</h2>
+                    <h3 style="color: #ffaa00; margin-bottom: 40px;">Climate- & Constraint-Aware Energy Grid Management</h3>
+                    
+                    <div style="background: rgba(0, 255, 136, 0.1); border: 1px solid #00ff88; border-radius: 8px; padding: 25px; margin: 30px auto; max-width: 600px; text-align: left;">
+                        <p style="font-size: 1em; margin-bottom: 15px;">
+                            <strong style="color: #00ff88;">Name:</strong> 
+                            <span style="color: #fff;">Madhavan Vij</span>
+                        </p>
+                        <p style="font-size: 1em; margin-bottom: 15px;">
+                            <strong style="color: #00ff88;">Register Number:</strong> 
+                            <span style="color: #fff;">AM25DXB011</span>
+                        </p>
+                        <p style="font-size: 1em; margin-bottom: 15px;">
+                            <strong style="color: #00ff88;">Subject:</strong> 
+                            <span style="color: #fff;">Introduction to Databases (MAIB CSC 107)</span>
+                        </p>
+                        <p style="font-size: 1em; margin-bottom: 0;">
+                            <strong style="color: #00ff88;">Project Title:</strong> 
+                            <span style="color: #fff;">Urban Grid Management System</span>
+                        </p>
+                    </div>
+                    
+                    <p style="margin-top: 40px; font-size: 0.7em; color: #666;">
+                        Academic Year 2025-2026
+                    </p>
+                </div>
+            </section>
+
+            <!-- Introduction -->
+            <section>
+                <h2>Introduction</h2>
+                <div style="margin-top: 30px;">
+                    <h3 class="highlight">The Problem</h3>
+                    <p style="font-size: 0.9em; line-height: 1.6;">
+                        Modern urban energy grids face unprecedented challenges:
+                    </p>
+                    <ul style="font-size: 0.85em; margin-top: 20px;">
+                        <li><strong>Climate Extremes:</strong> Heat waves and cold snaps cause massive demand spikes</li>
+                        <li><strong>Environmental Constraints:</strong> High AQI levels force cities to restrict activities</li>
+                        <li><strong>Grid Stability:</strong> Balancing supply, demand, and emissions in real-time</li>
+                        <li><strong>Data Overload:</strong> Millions of data points from sensors, meters, and systems</li>
+                    </ul>
+                    <p style="margin-top: 30px; font-size: 0.9em; color: #ffaa00;">
+                        <strong>Challenge:</strong> How can cities make intelligent decisions when multiple constraints conflict?
+                    </p>
+                </div>
+            </section>
+
+            <!-- Objectives -->
+            <section>
+                <h2>Objectives</h2>
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #00ff88;">Primary Objectives</h3>
+                    <ul class="feature-list" style="font-size: 0.9em; margin-top: 20px;">
+                        <li>Design and implement a comprehensive database system for urban grid management</li>
+                        <li>Develop machine learning models for demand forecasting and anomaly detection</li>
+                        <li>Create a real-time monitoring and analytics dashboard</li>
+                        <li>Integrate multiple data sources (energy, climate, infrastructure)</li>
+                        <li>Provide actionable insights for grid operators and city planners</li>
+                    </ul>
+                    
+                    <h3 style="color: #00ff88; margin-top: 40px;">Technical Objectives</h3>
+                    <ul class="feature-list" style="font-size: 0.9em; margin-top: 20px;">
+                        <li>Implement efficient database schema with optimized indexes</li>
+                        <li>Build RESTful API for data access and analytics</li>
+                        <li>Create interactive frontend with real-time updates</li>
+                        <li>Deploy and scale the system for production use</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Literature Review -->
+            <section>
+                <h2>Literature Review</h2>
+                <div style="margin-top: 30px; font-size: 0.85em;">
+                    <h3 style="color: #00ff88;">Key Research Areas</h3>
+                    <div style="margin-top: 20px;">
+                        <p><strong>1. Time-Series Forecasting in Energy Systems</strong></p>
+                        <ul style="margin-left: 20px; margin-bottom: 20px;">
+                            <li>LSTM networks for energy demand prediction (Sehovac et al., 2020)</li>
+                            <li>ARIMA and Prophet models for seasonal forecasting (Taylor & Letham, 2018)</li>
+                            <li>Ensemble methods for improved accuracy</li>
+                        </ul>
+                        
+                        <p><strong>2. Anomaly Detection in Smart Grids</strong></p>
+                        <ul style="margin-left: 20px; margin-bottom: 20px;">
+                            <li>Autoencoder-based anomaly detection (Chandola et al., 2009)</li>
+                            <li>Real-time monitoring of grid health</li>
+                            <li>Early warning systems for equipment failures</li>
+                        </ul>
+                        
+                        <p><strong>3. Graph Neural Networks for Infrastructure</strong></p>
+                        <ul style="margin-left: 20px; margin-bottom: 20px;">
+                            <li>GNN applications in power grid analysis (Zhou et al., 2020)</li>
+                            <li>Network topology and interdependency modeling</li>
+                            <li>Risk propagation in interconnected systems</li>
+                        </ul>
+                        
+                        <p><strong>4. Database Design for IoT and Time-Series Data</strong></p>
+                        <ul style="margin-left: 20px;">
+                            <li>MongoDB for time-series data storage (MongoDB Inc., 2023)</li>
+                            <li>Index optimization for fast queries</li>
+                            <li>Scalability patterns for large-scale sensor data</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Proposed Methodology -->
+            <section>
+                <h2>Proposed Methodology</h2>
+                <h3>System Architecture</h3>
+                <div class="architecture-diagram" style="margin-top: 20px;">
+                    <div class="layer">
+                        <strong>Data Layer</strong> - MongoDB Atlas<br>
+                        <small>Time-series data, 360K+ readings, optimized indexes</small>
+                    </div>
+                    <div class="layer ml">
+                        <strong>ML Layer</strong> - Deep Learning Models<br>
+                        <small>LSTM, Autoencoder, GNN, ARIMA, Prophet</small>
+                    </div>
+                    <div class="layer api">
+                        <strong>API Layer</strong> - FastAPI Backend<br>
+                        <small>RESTful endpoints, real-time analytics, CORS enabled</small>
+                    </div>
+                    <div class="layer ui">
+                        <strong>UI Layer</strong> - React Frontend<br>
+                        <small>14 pages, interactive charts, real-time dashboards</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Proposed Methodology - Database Design -->
+            <section>
+                <h2>Proposed Methodology</h2>
+                <h3>Database Design</h3>
+                <div style="margin-top: 30px; font-size: 0.85em;">
+                    <p><strong>Collections:</strong></p>
+                    <ul>
+                        <li><strong>meter_readings:</strong> Energy consumption data (360K+ documents)</li>
+                        <li><strong>air_climate_readings:</strong> AQI and climate data (14K+ documents)</li>
+                        <li><strong>zones:</strong> Zone metadata and configuration</li>
+                        <li><strong>alerts:</strong> System alerts and notifications</li>
+                        <li><strong>incidents:</strong> Incident reports with NLP analysis</li>
+                        <li><strong>constraint_events:</strong> AQI-based constraint events</li>
+                        <li><strong>lstm_predictions:</strong> ML model predictions</li>
+                        <li><strong>gnn_risk_scores:</strong> Zone risk assessments</li>
+                    </ul>
+                    <p style="margin-top: 30px;"><strong>Indexes:</strong> 10+ optimized indexes for fast queries</p>
+                </div>
+            </section>
+
+            <!-- Proposed Methodology - ML Models -->
+            <section>
+                <h2>Proposed Methodology</h2>
+                <h3>Machine Learning Pipeline</h3>
+                <table class="comparison-table" style="font-size: 0.7em; margin-top: 20px;">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Type</th>
+                            <th>Purpose</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>LSTM</strong></td>
+                            <td>Deep Learning</td>
+                            <td>Demand Forecasting</td>
+                            <td>RMSE: 64.27, R²: 0.64</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prophet</strong></td>
+                            <td>Statistical</td>
+                            <td>Seasonal Forecasting</td>
+                            <td class="success">RMSE: 48.41, R²: 0.86 ⭐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ARIMA</strong></td>
+                            <td>Statistical</td>
+                            <td>Time-Series Forecasting</td>
+                            <td>RMSE: 88.82, R²: 0.54</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Autoencoder</strong></td>
+                            <td>Deep Learning</td>
+                            <td>Anomaly Detection</td>
+                            <td>Anomaly Rate: 5.33%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GNN</strong></td>
+                            <td>Graph Neural Network</td>
+                            <td>Zone Risk Scoring</td>
+                            <td class="success">Accuracy: 95%+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Results -->
+            <section>
+                <h2>Results</h2>
+                <h3>System Performance</h3>
+                <div class="stats-grid" style="margin-top: 30px;">
+                    <div class="stat-card">
+                        <div class="stat-number">360K+</div>
+                        <div class="stat-label">Meter Readings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">14K+</div>
+                        <div class="stat-label">Climate Readings</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">20</div>
+                        <div class="stat-label">Zones</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">500</div>
+                        <div class="stat-label">Households</div>
+                    </div>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em;">
+                    <strong>Database:</strong> MongoDB Atlas with optimized indexes<br>
+                    <strong>API Response Time:</strong> < 100ms average<br>
+                    <strong>Real-time Updates:</strong> Live dashboard refresh
+                </p>
+            </section>
+
+            <!-- Results - ML Performance -->
+            <section>
+                <h2>Results</h2>
+                <h3>Machine Learning Model Performance</h3>
+                <div style="margin-top: 30px; font-size: 0.85em;">
+                    <div class="stat-card" style="margin-bottom: 20px;">
+                        <strong style="color: #00ff88;">Best Performing Model: Prophet</strong><br>
+                        <small>RMSE: 48.41 | R²: 0.86 | Excellent seasonal pattern capture</small>
+                    </div>
+                    <div class="stat-card" style="margin-bottom: 20px;">
+                        <strong style="color: #00ff88;">Anomaly Detection: Autoencoder</strong><br>
+                        <small>Anomaly Rate: 5.33% | Successfully identifies unusual patterns</small>
+                    </div>
+                    <div class="stat-card" style="margin-bottom: 20px;">
+                        <strong style="color: #00ff88;">Risk Assessment: GNN</strong><br>
+                        <small>Accuracy: 95%+ | Considers network effects and interdependencies</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results - System Features -->
+            <section>
+                <h2>Results</h2>
+                <h3>Implemented Features</h3>
+                <div style="margin-top: 30px; font-size: 0.85em;">
+                    <ul class="feature-list">
+                        <li>14 interactive dashboard pages with real-time data</li>
+                        <li>30+ REST API endpoints for data access</li>
+                        <li>5 trained ML models with batch and real-time inference</li>
+                        <li>NLP-powered incident classification and analysis</li>
+                        <li>AI recommendations based on ML model outputs</li>
+                        <li>MongoDB queries optimized with indexes</li>
+                        <li>3D city visualization and simulation capabilities</li>
+                        <li>Live API integrations (Weather, AQI, Traffic)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Solution Overview -->
+            <section>
+                <h2>Our Solution</h2>
+                <h3>Intelligent Decision Support System</h3>
+                <div class="stats-grid" style="margin-top: 40px;">
+                    <div class="stat-card">
+                        <div class="stat-number">5</div>
+                        <div class="stat-label">ML Models</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">360K+</div>
+                        <div class="stat-label">Data Points</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">14</div>
+                        <div class="stat-label">Dashboard Pages</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-number">Real-time</div>
+                        <div class="stat-label">Analytics</div>
+                    </div>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.9em;">
+                    <span class="success">✓</span> Demand Forecasting<br>
+                    <span class="success">✓</span> Anomaly Detection<br>
+                    <span class="success">✓</span> Risk Assessment<br>
+                    <span class="success">✓</span> Automated Alerts
+                </p>
+            </section>
+
+            <!-- System Architecture -->
+            <section>
+                <h2>System Architecture</h2>
+                <div class="architecture-diagram">
+                    <div class="layer">
+                        <strong>Data Layer</strong> - MongoDB Atlas<br>
+                        <small>Time-series data, 360K+ readings, optimized indexes</small>
+                    </div>
+                    <div class="layer ml">
+                        <strong>ML Layer</strong> - Deep Learning Models<br>
+                        <small>LSTM, Autoencoder, GNN, ARIMA, Prophet</small>
+                    </div>
+                    <div class="layer api">
+                        <strong>API Layer</strong> - FastAPI Backend<br>
+                        <small>RESTful endpoints, real-time analytics, CORS enabled</small>
+                    </div>
+                    <div class="layer ui">
+                        <strong>UI Layer</strong> - React Frontend<br>
+                        <small>14 pages, interactive charts, real-time dashboards</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Technology Stack -->
+            <section>
+                <h2>Technology Stack</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px;">
+                    <div>
+                        <h3 style="color: #00ff88;">Backend</h3>
+                        <ul>
+                            <li>Python 3.11+</li>
+                            <li>FastAPI</li>
+                            <li>MongoDB Atlas</li>
+                            <li>TensorFlow/Keras</li>
+                            <li>PyTorch (NLP)</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #00ff88;">Frontend</h3>
+                        <ul>
+                            <li>React 19</li>
+                            <li>Vite</li>
+                            <li>Recharts</li>
+                            <li>Framer Motion</li>
+                            <li>Three.js (3D)</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ML Models -->
+            <section>
+                <h2>Machine Learning Models</h2>
+                <table class="comparison-table" style="font-size: 0.7em;">
+                    <thead>
+                        <tr>
+                            <th>Model</th>
+                            <th>Type</th>
+                            <th>Purpose</th>
+                            <th>Performance</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>LSTM</strong></td>
+                            <td>Deep Learning</td>
+                            <td>Demand Forecasting</td>
+                            <td>RMSE: 64.27, R²: 0.64</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Prophet</strong></td>
+                            <td>Statistical</td>
+                            <td>Seasonal Forecasting</td>
+                            <td class="success">RMSE: 48.41, R²: 0.86 ⭐</td>
+                        </tr>
+                        <tr>
+                            <td><strong>ARIMA</strong></td>
+                            <td>Statistical</td>
+                            <td>Time-Series Forecasting</td>
+                            <td>RMSE: 88.82, R²: 0.54</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Autoencoder</strong></td>
+                            <td>Deep Learning</td>
+                            <td>Anomaly Detection</td>
+                            <td>Anomaly Rate: 5.33%</td>
+                        </tr>
+                        <tr>
+                            <td><strong>GNN</strong></td>
+                            <td>Graph Neural Network</td>
+                            <td>Zone Risk Scoring</td>
+                            <td class="success">Accuracy: 95%+</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </section>
+
+            <!-- Key Features -->
+            <section>
+                <h2>Key Features</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                    <div>
+                        <h3 style="color: #00ff88;">Monitoring & Analytics</h3>
+                        <ul class="feature-list">
+                            <li>Real-time energy demand tracking</li>
+                            <li>AQI monitoring across zones</li>
+                            <li>Zone risk assessment</li>
+                            <li>Anomaly detection</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #00ff88;">Predictive Capabilities</h3>
+                        <ul class="feature-list">
+                            <li>Hour-ahead demand forecasting</li>
+                            <li>Seasonal pattern analysis</li>
+                            <li>Risk prediction</li>
+                            <li>What-if scenario simulation</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- NLP Integration -->
+            <section>
+                <h2>NLP-Powered Incident Reports</h2>
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #00ff88;">Automatic Analysis</h3>
+                    <ul>
+                        <li><strong>Category Classification:</strong> Equipment failure, environmental hazard, demand spike</li>
+                        <li><strong>Urgency Detection:</strong> High, medium, low based on context</li>
+                        <li><strong>Sentiment Analysis:</strong> Positive, negative, neutral</li>
+                        <li><strong>Entity Extraction:</strong> Zones, equipment, time phrases</li>
+                    </ul>
+                    <div style="margin-top: 30px; background: rgba(0, 255, 136, 0.1); padding: 15px; border-radius: 4px;">
+                        <strong>Example:</strong> "Transformer overheating in Zone 5, immediate action required"<br>
+                        <small>→ Category: Equipment Failure | Urgency: High | Zone: Z_005</small>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Dashboard Pages -->
+            <section>
+                <h2>14 Interactive Dashboard Pages</h2>
+                <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 20px; font-size: 0.7em;">
+                    <div>1. Home</div>
+                    <div>2. Data Explorer</div>
+                    <div>3. Analytics</div>
+                    <div>4. Insights</div>
+                    <div>5. Incident Reports</div>
+                    <div>6. City Map</div>
+                    <div>7. 3D Simulation</div>
+                    <div>8. LSTM Details</div>
+                    <div>9. Autoencoder</div>
+                    <div>10. GNN</div>
+                    <div>11. Model Comparison</div>
+                    <div>12. Advanced Visualizations</div>
+                    <div>13. Reports</div>
+                    <div>14. Guide</div>
+                </div>
+                <p style="margin-top: 30px; font-size: 0.8em; color: #aaa;">
+                    Modern, responsive UI with smooth animations and real-time updates
+                </p>
+            </section>
+
+            <!-- Current Capabilities -->
+            <section>
+                <h2>What The System Does</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 20px;">
+                    <div>
+                        <h3 class="success">✓ Monitoring</h3>
+                        <ul style="font-size: 0.8em;">
+                            <li>Real-time data collection</li>
+                            <li>Energy consumption tracking</li>
+                            <li>AQI monitoring</li>
+                            <li>Alert generation</li>
+                        </ul>
+                        <h3 class="success" style="margin-top: 30px;">✓ Prediction</h3>
+                        <ul style="font-size: 0.8em;">
+                            <li>Demand forecasting</li>
+                            <li>Anomaly detection</li>
+                            <li>Risk scoring</li>
+                            <li>Trend analysis</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 class="warning">⚠ Recommendations</h3>
+                        <ul style="font-size: 0.8em;">
+                            <li>Action suggestions</li>
+                            <li>Load balancing advice</li>
+                            <li>Risk mitigation plans</li>
+                            <li>Policy triggers</li>
+                        </ul>
+                        <h3 class="danger" style="margin-top: 30px;">✗ Control (Future)</h3>
+                        <ul style="font-size: 0.8em; color: #666;">
+                            <li>SCADA integration</li>
+                            <li>Automated actions</li>
+                            <li>Workflow automation</li>
+                            <li>Cost analysis</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+
+            <!-- Future Improvements -->
+            <section>
+                <h2>Future Roadmap</h2>
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #00ff88;">Phase 1: Multi-City Support</h3>
+                    <ul style="font-size: 0.8em;">
+                        <li>City selection interface</li>
+                        <li>Multi-city data architecture</li>
+                        <li>Real-time data integration (APIs)</li>
+                        <li>City comparison features</li>
+                    </ul>
+                    <h3 style="color: #00ff88; margin-top: 30px;">Phase 2: Commercial Features</h3>
+                    <ul style="font-size: 0.8em;">
+                        <li>Cost analysis & ROI calculations</li>
+                        <li>Real geography (GIS integration)</li>
+                        <li>Workflow automation</li>
+                        <li>SCADA integration (control capabilities)</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Architecture Deep Dive -->
+            <section>
+                <h2>System Architecture Deep Dive</h2>
+                <div style="margin-top: 30px; font-size: 0.8em;">
+                    <div class="code-block">
+                        <strong>Data Flow:</strong><br>
+                        Sensors → MongoDB → ML Models → FastAPI → React Frontend
+                    </div>
+                    <div style="margin-top: 20px;">
+                        <strong>Key Components:</strong>
+                        <ul>
+                            <li><strong>Backend:</strong> FastAPI with 30+ REST endpoints</li>
+                            <li><strong>Database:</strong> 8 MongoDB collections with indexes</li>
+                            <li><strong>ML Pipeline:</strong> 5 trained models, batch & real-time inference</li>
+                            <li><strong>Frontend:</strong> React SPA with 14 routes, real-time updates</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Use Cases -->
+            <section>
+                <h2>Use Cases</h2>
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #00ff88;">1. Real-Time Monitoring</h3>
+                    <p style="font-size: 0.8em;">Grid operators monitor current demand, AQI, and zone risks in real-time</p>
+                    
+                    <h3 style="color: #00ff88; margin-top: 30px;">2. Demand Forecasting</h3>
+                    <p style="font-size: 0.8em;">Predict peak demand hours to optimize generation and prevent blackouts</p>
+                    
+                    <h3 style="color: #00ff88; margin-top: 30px;">3. Anomaly Detection</h3>
+                    <p style="font-size: 0.8em;">Identify unusual consumption patterns (theft, equipment failure, spikes)</p>
+                    
+                    <h3 style="color: #00ff88; margin-top: 30px;">4. Risk Assessment</h3>
+                    <p style="font-size: 0.8em;">Calculate zone risk scores considering network effects and critical infrastructure</p>
+                </div>
+            </section>
+
+            <!-- Competitive Advantage -->
+            <section>
+                <h2>Competitive Advantages</h2>
+                <div style="margin-top: 30px;">
+                    <ul class="feature-list" style="font-size: 0.9em;">
+                        <li><strong>Multi-Model Ensemble:</strong> Combines LSTM, ARIMA, and Prophet for best predictions</li>
+                        <li><strong>Graph Neural Networks:</strong> Considers zone interdependencies (network effects)</li>
+                        <li><strong>NLP Integration:</strong> Automatic incident classification and analysis</li>
+                        <li><strong>Real-Time Analytics:</strong> Live dashboards with sub-second updates</li>
+                        <li><strong>Climate-Aware:</strong> Integrates AQI, temperature, and constraint events</li>
+                        <li><strong>Open Architecture:</strong> RESTful API, easy integrations</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Technical Highlights -->
+            <section>
+                <h2>Technical Highlights</h2>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; font-size: 0.8em;">
+                    <div>
+                        <h3 style="color: #00ff88;">Backend</h3>
+                        <ul>
+                            <li>FastAPI async endpoints</li>
+                            <li>MongoDB aggregation pipelines</li>
+                            <li>Connection pooling</li>
+                            <li>Error handling & retries</li>
+                            <li>CORS enabled</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h3 style="color: #00ff88;">Frontend</h3>
+                        <ul>
+                            <li>React 19 with hooks</li>
+                            <li>Framer Motion animations</li>
+                            <li>Recharts visualizations</li>
+                            <li>Three.js 3D graphics</li>
+                            <li>Responsive design</li>
+                        </ul>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Demo Screenshots Placeholder -->
+            <section>
+                <h2>Live Demo</h2>
+                <div style="margin-top: 50px; text-align: center;">
+                    <h3 style="color: #00ff88;">Access the System</h3>
+                    <p style="font-size: 1.2em; margin-top: 30px;">
+                        <strong>Frontend:</strong> http://localhost:5173<br>
+                        <strong>Backend API:</strong> http://localhost:8000<br>
+                        <strong>API Docs:</strong> http://localhost:8000/docs
+                    </p>
+                    <p style="margin-top: 40px; font-size: 0.9em; color: #aaa;">
+                        Interactive dashboards | Real-time data | ML predictions
+                    </p>
+                </div>
+            </section>
+
+            <!-- Next Steps -->
+            <section>
+                <h2>Next Steps</h2>
+                <div style="margin-top: 30px;">
+                    <h3 style="color: #00ff88;">Immediate (Weeks 1-4)</h3>
+                    <ul style="font-size: 0.8em;">
+                        <li>Multi-city data architecture</li>
+                        <li>City selection interface</li>
+                        <li>Real-time API integrations</li>
+                        <li>Database scaling (EC2 or Atlas upgrade)</li>
+                    </ul>
+                    <h3 style="color: #00ff88; margin-top: 30px;">Short-term (Weeks 5-8)</h3>
+                    <ul style="font-size: 0.8em;">
+                        <li>Cost analysis module</li>
+                        <li>GIS integration (real maps)</li>
+                        <li>Workflow automation</li>
+                        <li>Historical baselines</li>
+                    </ul>
+                </div>
+            </section>
+
+            <!-- Conclusion -->
+            <section>
+                <h2>Summary</h2>
+                <div style="margin-top: 40px;">
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-number">5</div>
+                            <div class="stat-label">ML Models Trained</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">14</div>
+                            <div class="stat-label">Dashboard Pages</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">360K+</div>
+                            <div class="stat-label">Data Points</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-number">Real-time</div>
+                            <div class="stat-label">Analytics</div>
+                        </div>
+                    </div>
+                    <p style="margin-top: 40px; font-size: 1.1em; text-align: center;">
+                        <strong class="success">Production-Ready Intelligent Grid Management System</strong>
+                    </p>
+                </div>
+            </section>
+
+            <!-- References -->
+            <section>
+                <h2>References</h2>
+                <div style="margin-top: 30px; font-size: 0.75em; text-align: left;">
+                    <ol style="line-height: 2;">
+                        <li>Sehovac, L., & Grolinger, K. (2020). Deep Learning for Load Forecasting: A Review. <em>IEEE Transactions on Smart Grid</em>, 11(4), 2998-3012.</li>
+                        <li>Taylor, S. J., & Letham, B. (2018). Forecasting at Scale. <em>The American Statistician</em>, 72(1), 37-45.</li>
+                        <li>Chandola, V., Banerjee, A., & Kumar, V. (2009). Anomaly Detection: A Survey. <em>ACM Computing Surveys</em>, 41(3), 1-58.</li>
+                        <li>Zhou, J., et al. (2020). Graph Neural Networks: A Review of Methods and Applications. <em>AI Open</em>, 1, 57-81.</li>
+                        <li>MongoDB Inc. (2023). MongoDB Time Series Collections. <em>MongoDB Documentation</em>. Retrieved from https://docs.mongodb.com/</li>
+                        <li>FastAPI. (2023). FastAPI: Modern, Fast Web Framework. Retrieved from https://fastapi.tiangolo.com/</li>
+                        <li>React. (2023). React - A JavaScript Library for Building User Interfaces. Retrieved from https://react.dev/</li>
+                        <li>TensorFlow. (2023). TensorFlow: An End-to-End Open Source Machine Learning Platform. Retrieved from https://www.tensorflow.org/</li>
+                        <li>OpenWeatherMap. (2023). Weather API Documentation. Retrieved from https://openweathermap.org/api</li>
+                        <li>TomTom. (2023). Traffic API Documentation. Retrieved from https://developer.tomtom.com/</li>
+                    </ol>
+                </div>
+            </section>
+
+            <!-- Thank You -->
+            <section>
+                <h1>Thank You</h1>
+                <h3>Questions?</h3>
+                <div style="margin-top: 50px; font-size: 0.9em;">
+                    <p style="color: #00ff88; margin-bottom: 20px;">
+                        <strong>Madhavan Vij</strong><br>
+                        Register Number: AM25DXB011
+                    </p>
+                    <p style="color: #aaa; margin-top: 30px;">
+                        Urban Grid Management System<br>
+                        Introduction to Databases (MAIB CSC 107)<br>
+                        S P Jain School of Global Management
+                    </p>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/reveal.js@4.3.1/dist/reveal.js"></script>
+    <script>
+        Reveal.initialize({
+            hash: true,
+            controls: true,
+            progress: true,
+            center: true,
+            touch: true,
+            loop: false,
+            transition: 'slide',
+            backgroundTransition: 'fade',
+            width: 1200,
+            height: 800,
+            margin: 0.1,
+            minScale: 0.2,
+            maxScale: 1.5
+        });
+        
+        // Allow scrolling within sections that overflow
+        Reveal.addEventListener('ready', function(event) {
+            const sections = document.querySelectorAll('.reveal .slides section');
+            sections.forEach(section => {
+                // Check if content overflows
+                if (section.scrollHeight > section.clientHeight) {
+                    section.style.overflowY = 'auto';
+                    section.style.maxHeight = '90vh';
+                }
+            });
+        });
+        
+        // Prevent reveal.js from blocking scroll events
+        document.addEventListener('wheel', function(e) {
+            const activeSection = document.querySelector('.reveal .slides section.present');
+            if (activeSection) {
+                const isAtTop = activeSection.scrollTop === 0;
+                const isAtBottom = activeSection.scrollTop + activeSection.clientHeight >= activeSection.scrollHeight - 1;
+                
+                // Only allow reveal.js navigation if at top/bottom of section
+                if ((e.deltaY < 0 && !isAtTop) || (e.deltaY > 0 && !isAtBottom)) {
+                    e.stopPropagation();
+                }
+            }
+        }, { passive: false });
+    </script>
+</body>
+</html>
